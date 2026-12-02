@@ -1,5 +1,5 @@
 # Ex06 BMI Calculator
-## Date: 
+## Date:01/12/2026
 
 ## AIM
 To develop a responsive and interactive Body Mass Index (BMI) Calculator using React that allows users to input their height and weight, and calculates their BMI to categorize their health status (e.g., Underweight, Normal, Overweight, Obese).
@@ -64,13 +64,105 @@ Create routing structure with react-router-dom:
 <li>Add styling using CSS or Tailwind.</li>
 
 ## PROGRAM
+BMI.jsx:
+```
+import React, { useState } from 'react';
 
+const BMICalculator = () => {
+ const [weight, setWeight] = useState('');
+ const [height, setHeight] = useState('');
+ const [bmi, setBmi] = useState(null);
+ const [category, setCategory] = useState('');
 
+ const calculateBMI = () => {
+   if (!weight || !height) return;
+   const h = height / 100;
+   const result = (weight / (h * h)).toFixed(2);
+   setBmi(result);
+
+   if (result < 18.5) setCategory('Underweight');
+   else if (result < 24.9) setCategory('Normal weight');
+   else if (result < 29.9) setCategory('Overweight');
+   else setCategory('Obesity');
+ };
+
+ return (
+   <div className="page">
+     <h2>BMI Calculator</h2>
+     <input
+       type="number"
+       placeholder="Weight (kg)"
+       value={weight}
+       onChange={(e) => setWeight(e.target.value)}
+     />
+     <input
+       type="number"
+       placeholder="Height (cm)"
+       value={height}
+       onChange={(e) => setHeight(e.target.value)}
+     />
+     <button onClick={calculateBMI}>Calculate</button>
+
+     {bmi && (
+       <div className="result">
+         <p><strong>BMI:</strong> {bmi}</p>
+         <p><strong>Category:</strong> {category}</p>
+       </div>
+     )}
+   </div>
+ );
+};
+
+export default BMICalculator;
+```
+app.css:
+```
+body {
+  background: linear-gradient(to bottom right, #dfe9f3, #ffffff);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page {
+  text-align: center;
+  margin-top: 60px;
+  padding: 20px;
+}
+
+input {
+  padding: 12px;
+  margin: 12px;
+  width: 220px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 25px;
+  background: #28a745;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #218838;
+}
+
+.result {
+  margin-top: 25px;
+  font-size: 18px;
+  color: #333;
+}
+```
 
 ## OUTPUT
 
 
-
+<img width="1261" height="662" alt="image" src="https://github.com/user-attachments/assets/3542f2cd-4592-4e47-98a6-bf41726fc5fe" />
 
 ## RESULT
 The BMI Calculator successfully takes user input for height and weight, performs the BMI calculation in real-time using React state and event handling, and displays the BMI value along with the corresponding health category.
